@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Android release APK",
+			"type": "shell",
+			"command": "D:\\Prit\\Work\\Android\\flutter\\bin\\flutter.bat",
+			"args": [
+				"build",
+				"apk",
+				"--release"
+			],
+			"isBackground": false
+		}
+	]
+}
