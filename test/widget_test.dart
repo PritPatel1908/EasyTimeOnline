@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:easy_time_online/main.dart';
@@ -15,8 +15,14 @@ void main() {
     expect(find.byType(EasyTimeSplashScreen), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
     expect(
-      find.bySemanticsLabel('EasyTime Online. Attendance, Leave and Payroll.'),
+      find.bySemanticsLabel(
+        'EasyTime Online. Attendance, Leave, Payroll and HRMS.',
+      ),
       findsOneWidget,
+    );
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+      const Color(0xFFFFFFFF),
     );
 
     await tester.pump(const Duration(milliseconds: 5400));
@@ -31,6 +37,44 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     expect(tester.takeException(), isNull);
     semantics.dispose();
+  });
+
+  testWidgets('animates employee avatars through check-in and fade-out', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: EasyTimeSplashScreen()));
+
+    for (final duration in [
+      const Duration(milliseconds: 2200),
+      const Duration(milliseconds: 700),
+      const Duration(milliseconds: 700),
+      const Duration(milliseconds: 500),
+      const Duration(milliseconds: 400),
+      const Duration(milliseconds: 600),
+      const Duration(milliseconds: 400),
+    ]) {
+      await tester.pump(duration);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('keeps splash text readable on a compact viewport', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 480);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MaterialApp(home: EasyTimeSplashScreen()));
+    for (final duration in [
+      const Duration(seconds: 2),
+      const Duration(seconds: 2),
+      const Duration(seconds: 2),
+    ]) {
+      await tester.pump(duration);
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('waits for app initialization after the animation finishes', (

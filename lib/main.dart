@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 void main() {
@@ -11,7 +11,7 @@ void main() {
 class EasyTimeOnlineApp extends StatelessWidget {
   const EasyTimeOnlineApp({super.key, this.initialization});
 
-  static const _background = Color(0xFF05040F);
+  static const _background = Color(0xFFFFFFFF);
 
   final Future<void>? initialization;
 
@@ -21,7 +21,7 @@ class EasyTimeOnlineApp extends StatelessWidget {
       title: 'EasyTime Online',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        brightness: Brightness.dark,
+        brightness: Brightness.light,
         scaffoldBackgroundColor: _background,
         useMaterial3: true,
       ),
@@ -127,7 +127,7 @@ class _EasyTimeSplashScreenState extends State<EasyTimeSplashScreen>
       if (!mounted) return;
       Navigator.of(context).pushReplacement<void, void>(
         PageRouteBuilder<void>(
-          transitionDuration: const Duration(milliseconds: 180),
+          transitionDuration: const Duration(milliseconds: 420),
           pageBuilder: (_, _, _) => const EasyTimeHomeScreen(),
           transitionsBuilder: (_, animation, _, child) =>
               FadeTransition(opacity: animation, child: child),
@@ -152,17 +152,18 @@ class _EasyTimeSplashScreenState extends State<EasyTimeSplashScreen>
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
-        statusBarColor: Color(0xFF05040F),
-        statusBarIconBrightness: Brightness.light,
-        systemNavigationBarColor: Color(0xFF05040F),
-        systemNavigationBarIconBrightness: Brightness.light,
+        statusBarColor: Color(0xFFFFFFFF),
+        statusBarIconBrightness: Brightness.dark,
+        systemNavigationBarColor: Color(0xFFFFFFFF),
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
+        backgroundColor: const Color(0xFFFFFFFF),
         body: Stack(
           fit: StackFit.expand,
           children: [
             Semantics(
-              label: 'EasyTime Online. Attendance, Leave and Payroll.',
+              label: 'EasyTime Online. Attendance, Leave, Payroll and HRMS.',
               child: RepaintBoundary(
                 child: CustomPaint(
                   painter: _SplashPainter(animation: _controller),
@@ -178,7 +179,7 @@ class _EasyTimeSplashScreenState extends State<EasyTimeSplashScreen>
                   child: TextButton(
                     onPressed: _skip,
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFFF5F5FA),
+                      foregroundColor: const Color(0xFFEA580C),
                     ),
                     child: const Text('Skip'),
                   ),
@@ -193,7 +194,7 @@ class _EasyTimeSplashScreenState extends State<EasyTimeSplashScreen>
                   'Unable to initialize EasyTime Online',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: const Color(0xFFF5F5FA).withAlpha(204),
+                    color: const Color(0xFF57534E).withAlpha(204),
                     fontSize: 13,
                   ),
                 ),
@@ -211,12 +212,12 @@ class EasyTimeHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      backgroundColor: Color(0xFF05040F),
+      backgroundColor: Color(0xFFFFFFFF),
       body: Center(
         child: Text(
           'EASYTIME ONLINE',
           style: TextStyle(
-            color: Color(0xFFF5F5FA),
+            color: Color(0xFF292524),
             fontSize: 11,
             fontWeight: FontWeight.w400,
             letterSpacing: 4.2,
@@ -232,12 +233,15 @@ class _SplashPainter extends CustomPainter {
     : _animation = animation,
       super(repaint: animation);
 
-  static const _background = Color(0xFF05040F);
-  static const _teal = Color(0xFF39E6D0);
-  static const _magenta = Color(0xFFCC56F3);
-  static const _deviceCyan = Color(0xFF22E6E0);
-  static const _deviceMagenta = Color(0xFFFF2E88);
-  static const _white = Color(0xFFF5F5FA);
+  static const _background = Color(0xFFFFFFFF);
+  static const _teal = Color(0xFFFBBF24);
+  static const _magenta = Color(0xFFF97316);
+  static const _deviceCyan = Color(0xFFF59E0B);
+  static const _deviceMagenta = Color(0xFFEA580C);
+  static const _white = Color(0xFFFFFFFF);
+  static const _ink = Color(0xFF292524);
+  static const _mutedInk = Color(0xFF78716C);
+  static const _surface = Color(0xFFFFFBEB);
 
   static const _logoPhase = Interval(0.02, 0.30, curve: Curves.easeOutCubic);
   static const _devicePhase = Interval(
@@ -245,10 +249,12 @@ class _SplashPainter extends CustomPainter {
     0.37,
     curve: Curves.easeInOutCubic,
   );
-  static const _peoplePhase = Interval(0.32, 0.49, curve: Curves.easeOutCubic);
-  static const _touchPhase = Interval(0.48, 0.58, curve: Curves.easeInOutCubic);
-  static const _trailPhase = Interval(0.50, 0.60, curve: Curves.easeOutCubic);
-  static const _flashPhase = Interval(0.57, 0.66, curve: Curves.easeInOutCubic);
+  static const _peoplePhase = Interval(
+    0.26,
+    0.50,
+    curve: Curves.easeInOutCubic,
+  );
+  static const _touchPhase = Interval(0.48, 0.59, curve: Curves.easeInOutCubic);
   static const _impactPhase = Interval(0.57, 0.75, curve: Curves.easeOutCubic);
   static const _successPhase = Interval(0.58, 0.66, curve: Curves.easeOutCubic);
   static const _tickPhase = Interval(0.64, 0.74, curve: Curves.easeOutBack);
@@ -257,61 +263,35 @@ class _SplashPainter extends CustomPainter {
     0.73,
     curve: Curves.easeOutCubic,
   );
-  static const _iconOrbitPhase = Interval(
-    0.72,
-    0.79,
+  static const _iconExitPhase = Interval(0.84, 0.92, curve: Curves.easeInCubic);
+  static const _peopleExitPhase = Interval(
+    0.76,
+    0.84,
     curve: Curves.easeInOutCubic,
   );
-  static const _iconSpiralPhase = Interval(
-    0.79,
-    0.84,
-    curve: Curves.easeInCubic,
-  );
-  static const _iconExitPhase = Interval(0.82, 0.86, curve: Curves.easeInCubic);
-  static const _peopleExitPhase = Interval(
-    0.58,
-    0.64,
-    curve: Curves.easeInCubic,
-  );
-  static const _trailExitPhase = Interval(
-    0.60,
-    0.65,
-    curve: Curves.easeInCubic,
-  );
   static const _deviceFadePhase = Interval(
-    0.82,
-    0.87,
+    0.78,
+    0.84,
     curve: Curves.easeInCubic,
   );
   static const _logoMergePhase = Interval(
-    0.84,
+    0.78,
     0.87,
     curve: Curves.easeOutCubic,
   );
-  static const _initialBrandExitPhase = Interval(
-    0.59,
-    0.66,
+  static const _brandExitPhase = Interval(
+    0.78,
+    0.82,
     curve: Curves.easeInCubic,
   );
   static const _finalTitlePhase = Interval(
-    0.86,
+    0.82,
     0.90,
     curve: Curves.easeOutCubic,
   );
   static const _underlinePhase = Interval(
-    0.89,
-    0.92,
-    curve: Curves.easeOutCubic,
-  );
-  static const _finalTitleFadePhase = Interval(
-    0.935,
-    0.965,
-    curve: Curves.easeInCubic,
-  );
-  static const _logoZoomPhase = Interval(0.955, 0.99, curve: Curves.easeInExpo);
-  static const _nextScreenPhase = Interval(
-    0.985,
-    1.0,
+    0.87,
+    0.94,
     curve: Curves.easeOutCubic,
   );
   static const _wordmarkPhase = Interval(
@@ -333,58 +313,50 @@ class _SplashPainter extends CustomPainter {
   final Animation<double> _animation;
   Size? _geometrySize;
   late _MeasuredPath _devicePath;
-  late _MeasuredPath _fingerTrailPath;
-  late Path _workerFigurePath;
-  late Path _employeeFigurePath;
-  late Path _workerArmPath;
-  late PathMetric _workerArmMetric;
   late Path _successTickPath;
-  late Path _clockHandsPath;
-  late List<Path> _serviceIconPaths;
 
   @override
   void paint(Canvas canvas, Size size) {
     final progress = _animation.value;
     canvas.drawColor(_background, BlendMode.src);
-    _paintBackground(canvas, size, progress);
+    _paintBackground(canvas, size);
+    _paintAmbientParticles(canvas, size, progress);
 
     final logoProgress = _logoPhase.transform(progress);
     final deviceProgress = _devicePhase.transform(progress);
     final peopleProgress = _peoplePhase.transform(progress);
     final touchProgress = _touchPhase.transform(progress);
-    final trailProgress = _trailPhase.transform(progress);
-    final flashProgress = _flashPhase.transform(progress);
     final impactProgress = _impactPhase.transform(progress);
     final successProgress = _successPhase.transform(progress);
     final tickProgress = _tickPhase.transform(progress);
     final iconLaunchProgress = _iconLaunchPhase.transform(progress);
-    final iconOrbitProgress = _iconOrbitPhase.transform(progress);
-    final iconSpiralProgress = _iconSpiralPhase.transform(progress);
     final iconExitProgress = _iconExitPhase.transform(progress);
-    final iconVisibility = iconLaunchProgress * (1 - iconExitProgress);
     final peopleVisibility =
         peopleProgress * (1 - _peopleExitPhase.transform(progress));
-    final trailVisibility =
-        trailProgress * (1 - _trailExitPhase.transform(progress));
     final deviceVisibility = 1 - _deviceFadePhase.transform(progress);
     final logoMergeProgress = _logoMergePhase.transform(progress);
-    final initialBrandVisibility =
-        1 - _initialBrandExitPhase.transform(progress);
+    final brandVisibility = 1 - _brandExitPhase.transform(progress);
     final finalTitleProgress = _finalTitlePhase.transform(progress);
-    final titleFadeProgress = _finalTitleFadePhase.transform(progress);
     final underlineProgress = _underlinePhase.transform(progress);
-    final logoZoomProgress = _logoZoomPhase.transform(progress);
-    final nextScreenProgress = _nextScreenPhase.transform(progress);
     final wordmarkProgress = _wordmarkPhase.transform(progress);
     final servicesProgress = _servicesPhase.transform(progress);
     final progressBarProgress = _progressPhase.transform(progress);
 
     final radius = math
-        .min(size.width * 0.17, size.height * 0.095)
-        .clamp(42.0, 70.0)
+        .min(size.width * 0.22, size.height * 0.11)
+        .clamp(48.0, 90.0)
         .toDouble();
-    final center = Offset(size.width / 2, size.height * 0.39);
+    final center = Offset(
+      size.width / 2,
+      size.height *
+          (size.height < 560
+              ? 0.25
+              : size.height < 680
+              ? 0.30
+              : 0.35),
+    );
     _cacheGeometry(size, center, radius);
+    _paintHeroHalo(canvas, center, radius);
 
     _paintDevice(
       canvas,
@@ -395,54 +367,37 @@ class _SplashPainter extends CustomPainter {
       successProgress,
       deviceVisibility,
     );
-    _paintPeople(canvas, size, center, radius, peopleVisibility, touchProgress);
-    _paintFingerTrail(canvas, trailVisibility);
-    _paintServiceIcons(
+    _paintPeople(
       canvas,
       size,
       center,
       radius,
+      peopleProgress,
+      peopleVisibility,
+      touchProgress,
+      successProgress,
+    );
+    _paintServiceIcons(
+      canvas,
+      size,
+      center,
+      progress,
       iconLaunchProgress,
-      iconOrbitProgress,
-      iconSpiralProgress,
-      iconVisibility,
+      iconExitProgress,
     );
     _paintWordmark(
       canvas,
       size,
       center,
       radius,
-      wordmarkProgress * initialBrandVisibility,
-      servicesProgress * initialBrandVisibility,
+      wordmarkProgress * brandVisibility,
+      servicesProgress * brandVisibility,
     );
     _paintFooter(canvas, size, progressBarProgress);
-    _paintImpact(canvas, size, center, radius, flashProgress, impactProgress);
+    _paintImpact(canvas, center, radius, impactProgress);
     _paintSuccessTick(canvas, center, radius, tickProgress * deviceVisibility);
-    _paintMergedLogo(
-      canvas,
-      center,
-      radius,
-      logoMergeProgress * (1 - logoZoomProgress),
-    );
-    _paintFinalTitle(
-      canvas,
-      size,
-      center,
-      radius,
-      finalTitleProgress,
-      underlineProgress,
-      1 - titleFadeProgress,
-    );
-    if (logoZoomProgress > 0) {
-      _paintMergedLogo(
-        canvas,
-        center,
-        radius,
-        logoZoomProgress,
-        scale: 1 + 24 * logoZoomProgress,
-      );
-    }
-    _paintNextScreen(canvas, size, nextScreenProgress);
+    _paintMergedLogo(canvas, size, logoMergeProgress);
+    _paintFinalTitle(canvas, size, finalTitleProgress, underlineProgress);
   }
 
   void _cacheGeometry(Size size, Offset center, double radius) {
@@ -450,20 +405,12 @@ class _SplashPainter extends CustomPainter {
 
     _geometrySize = size;
     _devicePath = _MeasuredPath(_deviceOutline(center, radius));
-    _fingerTrailPath = _MeasuredPath(_createFingerTrail(center, radius));
-    _workerFigurePath = _workerPath(radius);
-    _employeeFigurePath = _employeePath(radius);
-    _workerArmPath = _workerArm(radius);
-    _workerArmMetric = _workerArmPath.computeMetrics().first;
     _successTickPath = _createSuccessTick(center, radius);
-    _clockHandsPath = _createClockHands(center, radius);
-    _serviceIconPaths = List<Path>.generate(4, _serviceIconPath);
   }
 
-  void _paintBackground(Canvas canvas, Size size, double progress) {
-    final breath = 0.5 - 0.5 * math.cos(progress * math.pi * 2);
-    final tealOpacity = 0.11 + breath * 0.07;
-    final magentaOpacity = 0.09 + (1 - breath) * 0.07;
+  void _paintBackground(Canvas canvas, Size size) {
+    const tealOpacity = 0.045;
+    const magentaOpacity = 0.035;
 
     final glowRadius = math.max(size.width, size.height) * 0.78;
     canvas.drawCircle(
@@ -474,7 +421,7 @@ class _SplashPainter extends CustomPainter {
             RadialGradient(
               colors: [
                 _withOpacity(_teal, tealOpacity),
-                _withOpacity(_teal, tealOpacity * 0.28),
+                _withOpacity(_teal, tealOpacity * 0.35),
                 _withOpacity(_teal, 0),
               ],
               stops: const [0, 0.42, 1],
@@ -493,7 +440,7 @@ class _SplashPainter extends CustomPainter {
             RadialGradient(
               colors: [
                 _withOpacity(_magenta, magentaOpacity),
-                _withOpacity(_magenta, magentaOpacity * 0.25),
+                _withOpacity(_magenta, magentaOpacity * 0.35),
                 _withOpacity(_magenta, 0),
               ],
               stops: const [0, 0.43, 1],
@@ -507,10 +454,56 @@ class _SplashPainter extends CustomPainter {
 
     final vignette = Paint()
       ..shader = RadialGradient(
-        colors: [_withOpacity(_background, 0), _withOpacity(_background, 0.42)],
+        colors: [_withOpacity(_background, 0), _withOpacity(_surface, 0.32)],
         stops: const [0.35, 1],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, vignette);
+  }
+
+  void _paintHeroHalo(Canvas canvas, Offset center, double radius) {
+    final bounds = Rect.fromCenter(
+      center: center + Offset(0, radius * 0.08),
+      width: radius * 4.4,
+      height: radius * 3.1,
+    );
+    canvas.drawOval(
+      bounds,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            _withOpacity(_teal, 0.09),
+            _withOpacity(_magenta, 0.035),
+            _withOpacity(_background, 0),
+          ],
+          stops: const [0, 0.56, 1],
+        ).createShader(bounds),
+    );
+  }
+
+  void _paintAmbientParticles(Canvas canvas, Size size, double progress) {
+    const anchors = [
+      Offset(0.10, 0.24),
+      Offset(0.90, 0.32),
+      Offset(0.13, 0.63),
+      Offset(0.87, 0.78),
+    ];
+    const colors = [_teal, _magenta, _deviceCyan, _deviceMagenta];
+
+    for (var index = 0; index < anchors.length; index++) {
+      final phase = progress * math.pi * 2 + index * math.pi / 2;
+      final anchor = Offset(
+        anchors[index].dx * size.width,
+        anchors[index].dy * size.height,
+      );
+      final position =
+          anchor + Offset(math.sin(phase) * 5, math.cos(phase) * 9);
+      final pulse = (math.sin(phase) + 1) / 2;
+      canvas.drawCircle(
+        position,
+        1.3 + pulse * 1.1,
+        Paint()..color = _withOpacity(colors[index], 0.08 + pulse * 0.08),
+      );
+    }
   }
 
   void _paintDevice(
@@ -537,12 +530,34 @@ class _SplashPainter extends CustomPainter {
       height: radius * 2.16,
     );
     canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        bounds.shift(Offset(0, radius * 0.045)),
+        Radius.circular(radius * 0.2),
+      ),
+      Paint()
+        ..color = _withOpacity(_ink, deviceVisibility * 0.08)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.12),
+    );
+    canvas.drawRRect(
       RRect.fromRectAndRadius(bounds, Radius.circular(radius * 0.2)),
       Paint()
         ..color = _withOpacity(
-          Color.lerp(const Color(0xFF0B101B), _white, successProgress)!,
+          Color.lerp(_surface, _white, successProgress)!,
           deviceVisibility,
         ),
+    );
+    final screen = Rect.fromLTRB(
+      center.dx - radius * 0.49,
+      center.dy - radius * 0.76,
+      center.dx + radius * 0.49,
+      center.dy - radius * 0.14,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        screen.deflate(radius * 0.025),
+        Radius.circular(radius * 0.065),
+      ),
+      Paint()..color = _withOpacity(_white, deviceVisibility),
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
@@ -550,11 +565,7 @@ class _SplashPainter extends CustomPainter {
         Radius.circular(radius * 0.18),
       ),
       Paint()
-        ..color = _withOpacity(
-          _deviceCyan,
-          0.08 * logoProgress * deviceVisibility,
-        )
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 22),
+        ..color = _withOpacity(_teal, 0.12 * logoProgress * deviceVisibility),
     );
 
     _drawProgressiveStroke(
@@ -562,15 +573,7 @@ class _SplashPainter extends CustomPainter {
       body,
       progress: deviceProgress,
       color: _deviceMagenta,
-      offset: const Offset(1.4, 0.8),
-      opacity: logoProgress * deviceVisibility * 0.9,
-    );
-    _drawProgressiveStroke(
-      canvas,
-      body,
-      progress: deviceProgress,
-      color: _deviceCyan,
-      offset: const Offset(-1.4, -0.8),
+      offset: Offset.zero,
       opacity: logoProgress * deviceVisibility,
     );
     if (successProgress > 0 && deviceVisibility > 0) {
@@ -578,24 +581,179 @@ class _SplashPainter extends CustomPainter {
         canvas,
         body,
         progress: 1,
-        color: _white,
+        color: _deviceMagenta,
         offset: Offset.zero,
         opacity: successProgress * deviceVisibility,
         lineWidth: 2.2,
       );
     }
+    _paintAttendanceScreen(
+      canvas,
+      center,
+      radius,
+      logoProgress * deviceVisibility,
+      successProgress,
+    );
 
     canvas.restore();
   }
 
-  Path _createFingerTrail(Offset center, double radius) => Path()
-    ..moveTo(center.dx - radius * 0.70, center.dy + radius * 0.52)
-    ..quadraticBezierTo(
-      center.dx - radius * 0.34,
-      center.dy + radius * 0.40,
-      center.dx,
-      center.dy + radius * 0.52,
+  void _paintAttendanceScreen(
+    Canvas canvas,
+    Offset center,
+    double radius,
+    double opacity,
+    double successProgress,
+  ) {
+    if (opacity <= 0) return;
+
+    final screenLeft = center.dx - radius * 0.49;
+    final screenTop = center.dy - radius * 0.76;
+    final avatarCenter = Offset(
+      screenLeft + radius * 0.13,
+      screenTop + radius * 0.14,
     );
+    canvas.drawCircle(
+      avatarCenter,
+      radius * 0.075,
+      Paint()..color = _withOpacity(_deviceCyan, opacity),
+    );
+
+    final initials = TextPainter(
+      text: TextSpan(
+        text: 'RS',
+        style: TextStyle(
+          color: _withOpacity(_white, opacity),
+          fontSize: radius * 0.065,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    initials.paint(
+      canvas,
+      avatarCenter - Offset(initials.width / 2, initials.height / 2),
+    );
+
+    final employee = TextPainter(
+      text: TextSpan(
+        text: 'Riya Sharma',
+        style: TextStyle(
+          color: _withOpacity(_ink, opacity),
+          fontSize: radius * 0.095,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: radius * 0.66);
+    employee.paint(
+      canvas,
+      Offset(screenLeft + radius * 0.24, screenTop + radius * 0.055),
+    );
+
+    final subheading = TextPainter(
+      text: TextSpan(
+        text: 'TODAY',
+        style: TextStyle(
+          color: _withOpacity(_mutedInk, opacity),
+          fontSize: radius * 0.06,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.5,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    subheading.paint(
+      canvas,
+      Offset(screenLeft + radius * 0.24, screenTop + radius * 0.15),
+    );
+
+    final time = TextPainter(
+      text: TextSpan(
+        text: '09:41 AM',
+        style: TextStyle(
+          color: _withOpacity(_ink, opacity),
+          fontSize: radius * 0.16,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.5,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout(maxWidth: radius * 0.84);
+    time.paint(
+      canvas,
+      Offset(screenLeft + radius * 0.08, screenTop + radius * 0.27),
+    );
+
+    final status = RRect.fromRectAndRadius(
+      Rect.fromLTWH(
+        screenLeft + radius * 0.08,
+        screenTop + radius * 0.48,
+        radius * 0.47,
+        radius * 0.105,
+      ),
+      Radius.circular(radius * 0.055),
+    );
+    final checkedProgress = successProgress.clamp(0.0, 1.0);
+    canvas.drawRRect(
+      status,
+      Paint()
+        ..color = _withOpacity(
+          Color.lerp(_teal, _deviceMagenta, checkedProgress)!,
+          opacity * 0.35,
+        ),
+    );
+    if (checkedProgress > 0 && checkedProgress < 1) {
+      final shimmerWidth = radius * 0.12;
+      final shimmerCenter = Offset(
+        status.left +
+            (status.width + shimmerWidth) * checkedProgress -
+            shimmerWidth / 2,
+        status.center.dy,
+      );
+      canvas.save();
+      canvas.clipRRect(status);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: shimmerCenter,
+            width: shimmerWidth,
+            height: status.height * 1.8,
+          ),
+          Radius.circular(shimmerWidth / 2),
+        ),
+        Paint()
+          ..color = _withOpacity(
+            _white,
+            opacity * math.sin(math.pi * checkedProgress) * 0.48,
+          ),
+      );
+      canvas.restore();
+    }
+    final statusLabel = TextPainter(
+      text: TextSpan(
+        text: successProgress > 0.5 ? 'CHECKED IN' : 'CHECK IN',
+        style: TextStyle(
+          color: _withOpacity(
+            Color.lerp(_deviceMagenta, _white, checkedProgress)!,
+            opacity,
+          ),
+          fontSize: radius * 0.064,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.3,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: radius * 0.45);
+    statusLabel.paint(
+      canvas,
+      Offset(
+        status.left + (status.width - statusLabel.width) / 2,
+        status.top + (status.height - statusLabel.height) / 2,
+      ),
+    );
+  }
 
   Path _deviceOutline(Offset center, double radius) {
     final bounds = Rect.fromCenter(
@@ -617,51 +775,13 @@ class _SplashPainter extends CustomPainter {
       )
       ..addOval(Rect.fromCircle(center: sensorCenter, radius: radius * 0.25));
 
-    for (var index = 0; index < 3; index++) {
-      final y = screen.top + radius * (0.19 + index * 0.13);
-      final line = Path()
-        ..moveTo(screen.left + radius * 0.14, y)
-        ..lineTo(screen.right - radius * 0.14, y);
-      path.addPath(line, Offset.zero);
-    }
-
-    final fingerprintTop = sensorCenter.dy - radius * 0.14;
-    final fingerprintBottom = sensorCenter.dy + radius * 0.15;
+    final clockTop = sensorCenter.dy - radius * 0.13;
     path
-      ..moveTo(center.dx - radius * 0.13, fingerprintBottom)
-      ..cubicTo(
-        center.dx - radius * 0.17,
-        sensorCenter.dy - radius * 0.19,
-        center.dx + radius * 0.17,
-        sensorCenter.dy - radius * 0.19,
-        center.dx + radius * 0.13,
-        fingerprintBottom,
-      )
-      ..moveTo(center.dx - radius * 0.075, fingerprintBottom)
-      ..cubicTo(
-        center.dx - radius * 0.10,
-        fingerprintTop,
-        center.dx + radius * 0.10,
-        fingerprintTop,
-        center.dx + radius * 0.075,
-        fingerprintBottom,
-      )
-      ..moveTo(center.dx, sensorCenter.dy - radius * 0.105)
-      ..lineTo(center.dx, sensorCenter.dy + radius * 0.065)
-      ..moveTo(center.dx - radius * 0.19, sensorCenter.dy + radius * 0.035)
-      ..quadraticBezierTo(
-        center.dx - radius * 0.16,
-        sensorCenter.dy + radius * 0.17,
-        center.dx - radius * 0.08,
-        sensorCenter.dy + radius * 0.21,
-      )
-      ..moveTo(center.dx + radius * 0.19, sensorCenter.dy + radius * 0.035)
-      ..quadraticBezierTo(
-        center.dx + radius * 0.16,
-        sensorCenter.dy + radius * 0.17,
-        center.dx + radius * 0.08,
-        sensorCenter.dy + radius * 0.21,
-      );
+      ..addOval(Rect.fromCircle(center: sensorCenter, radius: radius * 0.15))
+      ..moveTo(center.dx, sensorCenter.dy)
+      ..lineTo(center.dx, clockTop)
+      ..moveTo(center.dx, sensorCenter.dy)
+      ..lineTo(center.dx + radius * 0.10, sensorCenter.dy + radius * 0.07);
 
     final ledCenter = Offset(
       center.dx + radius * 0.47,
@@ -675,12 +795,6 @@ class _SplashPainter extends CustomPainter {
     ..moveTo(center.dx - radius * 0.20, center.dy + radius * 0.015)
     ..lineTo(center.dx - radius * 0.045, center.dy + radius * 0.18)
     ..lineTo(center.dx + radius * 0.23, center.dy - radius * 0.15);
-
-  Path _createClockHands(Offset center, double radius) => Path()
-    ..moveTo(center.dx, center.dy)
-    ..lineTo(center.dx - radius * 0.02, center.dy - radius * 0.35)
-    ..moveTo(center.dx, center.dy)
-    ..lineTo(center.dx + radius * 0.28, center.dy + radius * 0.17);
 
   void _drawProgressiveStroke(
     Canvas canvas,
@@ -697,13 +811,6 @@ class _SplashPainter extends CustomPainter {
 
     final distance = totalLength * progress.clamp(0.0, 1.0);
     var traversed = 0.0;
-    final glowPaint = Paint()
-      ..color = _withOpacity(color, opacity * 0.72)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.2
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
     final linePaint = Paint()
       ..color = _withOpacity(color, opacity)
       ..style = PaintingStyle.stroke
@@ -719,7 +826,6 @@ class _SplashPainter extends CustomPainter {
           .toDouble();
       if (segmentDistance > 0) {
         final segment = metric.extractPath(0, segmentDistance);
-        canvas.drawPath(segment, glowPaint);
         canvas.drawPath(segment, linePaint);
       }
 
@@ -732,15 +838,8 @@ class _SplashPainter extends CustomPainter {
         if (tangent != null) {
           canvas.drawCircle(
             tangent.position,
-            5.5,
-            Paint()
-              ..color = _withOpacity(color, opacity * 0.85)
-              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
-          );
-          canvas.drawCircle(
-            tangent.position,
-            2.1,
-            Paint()..color = _withOpacity(_white, opacity),
+            2.5,
+            Paint()..color = _withOpacity(color, opacity),
           );
         }
       }
@@ -754,704 +853,801 @@ class _SplashPainter extends CustomPainter {
     Size size,
     Offset center,
     double radius,
-    double peopleProgress,
+    double movementProgress,
+    double visibility,
     double touchProgress,
+    double successProgress,
   ) {
-    if (peopleProgress <= 0) return;
+    if (visibility <= 0) return;
 
     final leftTarget = center.dx - radius * 1.42;
     final leftStart = -radius * 0.5;
-    final workerX = leftStart + (leftTarget - leftStart) * peopleProgress;
+    final workerX = leftStart + (leftTarget - leftStart) * movementProgress;
     final rightTarget = center.dx + radius * 1.42;
     final rightStart = size.width + radius * 0.5;
-    final employeeX = rightStart + (rightTarget - rightStart) * peopleProgress;
-    final workerOrigin = Offset(workerX, center.dy);
-    final employeeOrigin = Offset(employeeX, center.dy);
-
-    _drawNeonFigure(
+    final employeeProgress = Curves.easeInOutCubic.transform(
+      ((movementProgress - 0.16) / 0.84).clamp(0.0, 1.0),
+    );
+    final employeeX =
+        rightStart + (rightTarget - rightStart) * employeeProgress;
+    final workerBob =
+        math.sin(movementProgress * math.pi * 8) *
+        radius *
+        0.035 *
+        (1 - movementProgress);
+    final employeeBob =
+        math.sin(employeeProgress * math.pi * 8) *
+        radius *
+        0.035 *
+        (1 - employeeProgress);
+    _paintWalkingPerson(
       canvas,
-      _workerFigurePath,
-      workerOrigin,
-      primary: _deviceCyan,
-      secondary: _deviceMagenta,
-      opacity: peopleProgress,
+      Offset(employeeX, center.dy + employeeBob),
+      radius * (0.86 + employeeProgress * 0.07),
+      skin: const Color(0xFFE8BC93),
+      hair: const Color(0xFF3E322B),
+      shirt: _deviceCyan,
+      walkProgress: employeeProgress,
+      tapProgress: 0,
+      facesRight: false,
+      opacity: visibility * employeeProgress,
     );
-    final arm = _workerArmMetric.extractPath(
-      0,
-      _workerArmMetric.length * (0.55 + 0.45 * touchProgress),
-    );
-    _drawNeonFigure(
+    _paintWalkingPerson(
       canvas,
-      arm,
-      workerOrigin,
-      primary: _deviceCyan,
-      secondary: _deviceMagenta,
-      opacity: peopleProgress,
-    );
-    _drawNeonFigure(
-      canvas,
-      _employeeFigurePath,
-      employeeOrigin,
-      primary: _deviceMagenta,
-      secondary: _deviceCyan,
-      opacity: peopleProgress,
+      Offset(workerX, center.dy - workerBob),
+      radius * (0.88 + movementProgress * 0.07),
+      skin: const Color(0xFFD8A17B),
+      hair: const Color(0xFF4B342A),
+      shirt: _deviceMagenta,
+      walkProgress: movementProgress,
+      tapProgress: touchProgress * (1 - successProgress),
+      celebrationProgress: successProgress,
+      facesRight: true,
+      opacity: visibility,
     );
   }
 
-  Path _workerPath(double radius) {
-    final path = Path()
-      ..moveTo(-radius * 0.25, -radius * 0.34)
-      ..cubicTo(
-        -radius * 0.26,
-        -radius * 0.52,
-        radius * 0.26,
-        -radius * 0.52,
-        radius * 0.25,
-        -radius * 0.34,
-      )
-      ..lineTo(radius * 0.33, -radius * 0.30)
-      ..lineTo(-radius * 0.33, -radius * 0.30)
-      ..moveTo(-radius * 0.19, -radius * 0.30)
-      ..quadraticBezierTo(-radius * 0.21, -radius * 0.06, 0, -radius * 0.035)
-      ..quadraticBezierTo(
-        radius * 0.20,
-        -radius * 0.06,
-        radius * 0.19,
-        -radius * 0.30,
-      )
-      ..moveTo(-radius * 0.08, -radius * 0.015)
-      ..lineTo(-radius * 0.08, radius * 0.09)
-      ..lineTo(-radius * 0.24, radius * 0.17)
-      ..quadraticBezierTo(
-        -radius * 0.30,
-        radius * 0.20,
-        -radius * 0.30,
-        radius * 0.30,
-      )
-      ..lineTo(-radius * 0.28, radius * 0.55)
-      ..moveTo(radius * 0.08, -radius * 0.015)
-      ..lineTo(radius * 0.08, radius * 0.09)
-      ..lineTo(radius * 0.24, radius * 0.17)
-      ..quadraticBezierTo(
-        radius * 0.30,
-        radius * 0.20,
-        radius * 0.30,
-        radius * 0.30,
-      )
-      ..lineTo(radius * 0.28, radius * 0.55)
-      ..moveTo(-radius * 0.28, radius * 0.55)
-      ..lineTo(-radius * 0.18, radius * 0.57)
-      ..lineTo(-radius * 0.15, radius * 0.88)
-      ..lineTo(-radius * 0.30, radius * 0.91)
-      ..lineTo(-radius * 0.34, radius * 0.65)
-      ..moveTo(radius * 0.28, radius * 0.55)
-      ..lineTo(radius * 0.18, radius * 0.57)
-      ..lineTo(radius * 0.15, radius * 0.88)
-      ..lineTo(radius * 0.30, radius * 0.91)
-      ..lineTo(radius * 0.34, radius * 0.65)
-      ..moveTo(-radius * 0.12, radius * 0.14)
-      ..lineTo(radius * 0.12, radius * 0.14)
-      ..lineTo(radius * 0.10, radius * 0.27)
-      ..lineTo(-radius * 0.10, radius * 0.27);
-    return path;
-  }
-
-  Path _workerArm(double radius) {
-    final handX = radius * 1.42;
-    final handY = radius * 0.52;
-    return Path()
-      ..moveTo(radius * 0.22, radius * 0.015)
-      ..cubicTo(
-        radius * 0.48,
-        radius * 0.12,
-        radius * 0.47,
-        radius * 0.27,
-        radius * 0.62,
-        radius * 0.31,
-      )
-      ..quadraticBezierTo(handX - radius * 0.19, handY, handX, handY)
-      ..lineTo(handX + radius * 0.035, handY - radius * 0.025);
-  }
-
-  Path _employeePath(double radius) {
-    final head = Rect.fromCircle(
-      center: Offset(0, -radius * 0.31),
-      radius: radius * 0.19,
-    );
-    return Path()
-      ..addOval(head)
-      ..moveTo(-radius * 0.20, -radius * 0.35)
-      ..quadraticBezierTo(
-        -radius * 0.17,
-        -radius * 0.56,
-        radius * 0.12,
-        -radius * 0.50,
-      )
-      ..quadraticBezierTo(
-        radius * 0.23,
-        -radius * 0.44,
-        radius * 0.19,
-        -radius * 0.31,
-      )
-      ..moveTo(-radius * 0.09, -radius * 0.12)
-      ..lineTo(-radius * 0.09, radius * 0.015)
-      ..lineTo(-radius * 0.25, radius * 0.11)
-      ..quadraticBezierTo(
-        -radius * 0.30,
-        radius * 0.15,
-        -radius * 0.30,
-        radius * 0.28,
-      )
-      ..lineTo(-radius * 0.28, radius * 0.56)
-      ..moveTo(radius * 0.09, -radius * 0.12)
-      ..lineTo(radius * 0.09, radius * 0.015)
-      ..lineTo(radius * 0.25, radius * 0.11)
-      ..quadraticBezierTo(
-        radius * 0.30,
-        radius * 0.15,
-        radius * 0.30,
-        radius * 0.28,
-      )
-      ..lineTo(radius * 0.28, radius * 0.56)
-      ..moveTo(-radius * 0.28, radius * 0.56)
-      ..lineTo(-radius * 0.18, radius * 0.58)
-      ..lineTo(-radius * 0.15, radius * 0.89)
-      ..lineTo(-radius * 0.31, radius * 0.91)
-      ..lineTo(-radius * 0.34, radius * 0.66)
-      ..moveTo(radius * 0.28, radius * 0.56)
-      ..lineTo(radius * 0.18, radius * 0.58)
-      ..lineTo(radius * 0.15, radius * 0.89)
-      ..lineTo(radius * 0.31, radius * 0.91)
-      ..lineTo(radius * 0.34, radius * 0.66)
-      ..moveTo(-radius * 0.23, radius * 0.12)
-      ..lineTo(-radius * 0.07, radius * 0.015)
-      ..lineTo(0, radius * 0.15)
-      ..lineTo(radius * 0.07, radius * 0.015)
-      ..lineTo(radius * 0.23, radius * 0.12)
-      ..moveTo(0, radius * 0.15)
-      ..lineTo(-radius * 0.045, radius * 0.41)
-      ..lineTo(0, radius * 0.48)
-      ..lineTo(radius * 0.045, radius * 0.41)
-      ..lineTo(0, radius * 0.15)
-      ..moveTo(-radius * 0.24, radius * 0.20)
-      ..lineTo(-radius * 0.07, radius * 0.20)
-      ..lineTo(-radius * 0.07, radius * 0.40)
-      ..lineTo(-radius * 0.24, radius * 0.40)
-      ..close();
-  }
-
-  void _drawNeonFigure(
+  void _paintWalkingPerson(
     Canvas canvas,
-    Path path,
-    Offset origin, {
-    required Color primary,
-    required Color secondary,
+    Offset center,
+    double radius, {
+    required Color skin,
+    required Color hair,
+    required Color shirt,
+    required double walkProgress,
+    required double tapProgress,
+    required bool facesRight,
     required double opacity,
+    double celebrationProgress = 0,
   }) {
-    for (final stroke in [
-      (color: secondary, offset: const Offset(1.3, 0.8), alpha: 0.72),
-      (color: primary, offset: const Offset(-1.3, -0.8), alpha: 1.0),
-    ]) {
-      canvas.save();
-      canvas.translate(
-        origin.dx + stroke.offset.dx,
-        origin.dy + stroke.offset.dy,
-      );
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    final stride =
+        math.sin(walkProgress * math.pi * 6) *
+        radius *
+        0.12 *
+        (1 - walkProgress);
+
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(0, radius * 0.88),
+        width: radius * 0.92,
+        height: radius * 0.15,
+      ),
+      Paint()..color = _withOpacity(_mutedInk, opacity * 0.12),
+    );
+
+    void drawLimb(List<Offset> points, Color color, double width) {
+      final path = Path()..moveTo(points.first.dx, points.first.dy);
+      for (final point in points.skip(1)) {
+        path.lineTo(point.dx, point.dy);
+      }
       canvas.drawPath(
         path,
         Paint()
-          ..color = _withOpacity(stroke.color, opacity * stroke.alpha * 0.7)
+          ..color = _withOpacity(color, opacity)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-      );
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = _withOpacity(stroke.color, opacity * stroke.alpha)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.25
+          ..strokeWidth = width
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round,
       );
-      canvas.restore();
     }
-  }
 
-  void _paintFingerTrail(Canvas canvas, double trailProgress) {
-    if (trailProgress <= 0) return;
+    final pants = const Color(0xFF57534E);
+    final leftLegSwing = stride;
+    final rightLegSwing = -stride;
+    drawLimb(
+      [
+        Offset(-radius * 0.12, radius * 0.29),
+        Offset(-radius * 0.15 + leftLegSwing * 0.45, radius * 0.56),
+        Offset(-radius * 0.18 + leftLegSwing, radius * 0.80),
+      ],
+      pants,
+      radius * 0.10,
+    );
+    drawLimb(
+      [
+        Offset(radius * 0.12, radius * 0.29),
+        Offset(radius * 0.15 + rightLegSwing * 0.45, radius * 0.56),
+        Offset(radius * 0.18 + rightLegSwing, radius * 0.80),
+      ],
+      pants,
+      radius * 0.10,
+    );
+    drawLimb(
+      [
+        Offset(-radius * 0.18 + leftLegSwing, radius * 0.80),
+        Offset(-radius * 0.06 + leftLegSwing, radius * 0.82),
+      ],
+      _ink,
+      radius * 0.095,
+    );
+    drawLimb(
+      [
+        Offset(radius * 0.18 + rightLegSwing, radius * 0.80),
+        Offset(radius * 0.30 + rightLegSwing, radius * 0.82),
+      ],
+      _ink,
+      radius * 0.095,
+    );
 
-    _drawProgressiveStroke(
-      canvas,
-      _fingerTrailPath,
-      progress: trailProgress,
-      color: _deviceMagenta,
-      offset: const Offset(1.2, 0.7),
-      opacity: trailProgress * 0.8,
-      lineWidth: 1.1,
+    final torso = Path()
+      ..moveTo(-radius * 0.23, -radius * 0.20)
+      ..quadraticBezierTo(-radius * 0.30, -radius * 0.18, -radius * 0.31, 0)
+      ..lineTo(-radius * 0.22, radius * 0.34)
+      ..quadraticBezierTo(0, radius * 0.42, radius * 0.22, radius * 0.34)
+      ..lineTo(radius * 0.31, 0)
+      ..quadraticBezierTo(
+        radius * 0.30,
+        -radius * 0.18,
+        radius * 0.23,
+        -radius * 0.20,
+      )
+      ..close();
+    final shirtBounds = Rect.fromLTRB(
+      -radius * 0.32,
+      -radius * 0.22,
+      radius * 0.32,
+      radius * 0.42,
     );
-    _drawProgressiveStroke(
-      canvas,
-      _fingerTrailPath,
-      progress: trailProgress,
-      color: _deviceCyan,
-      offset: const Offset(-1.2, -0.7),
-      opacity: trailProgress,
-      lineWidth: 1.5,
+    canvas.drawPath(
+      torso,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(shirt, _white, 0.14)!,
+            shirt,
+            Color.lerp(shirt, _ink, 0.07)!,
+          ],
+        ).createShader(shirtBounds)
+        ..color = _withOpacity(_white, opacity),
     );
+
+    final leftShoulder = Offset(-radius * 0.23, -radius * 0.14);
+    final restingElbow = Offset(-radius * 0.39, radius * 0.02 + stride * 0.25);
+    final raisedElbow = Offset(-radius * 0.38, -radius * 0.35);
+    final leftElbow = Offset.lerp(
+      restingElbow,
+      raisedElbow,
+      celebrationProgress,
+    )!;
+    final restingHand = Offset(-radius * 0.32, radius * 0.20 + stride * 0.25);
+    final raisedHand = Offset(-radius * 0.49, -radius * 0.52);
+    final leftHand = Offset.lerp(restingHand, raisedHand, celebrationProgress)!;
+    drawLimb([leftShoulder, leftElbow], shirt, radius * 0.085);
+    drawLimb([leftElbow, leftHand], skin, radius * 0.06);
+    canvas.drawCircle(
+      leftHand,
+      radius * 0.055,
+      Paint()..color = _withOpacity(skin, opacity),
+    );
+
+    final shoulder = Offset(radius * 0.23, -radius * 0.14);
+    final elbow = Offset(radius * 0.39, -radius * 0.02);
+    final relaxedHand = Offset(radius * 0.32, radius * 0.21 + stride * 0.25);
+    final tapHand = Offset(radius * 1.05, -radius * 0.24);
+    final hand = Offset.lerp(relaxedHand, tapHand, tapProgress)!;
+    final tapElbow = Offset(radius * 0.45, -radius * 0.12);
+    final activeElbow = Offset.lerp(elbow, tapElbow, tapProgress)!;
+    drawLimb([shoulder, activeElbow], shirt, radius * 0.085);
+    drawLimb([activeElbow, hand], skin, radius * 0.06);
+    canvas.drawCircle(
+      hand,
+      radius * 0.055,
+      Paint()..color = _withOpacity(skin, opacity),
+    );
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(0, -radius * 0.25),
+          width: radius * 0.18,
+          height: radius * 0.20,
+        ),
+        Radius.circular(radius * 0.06),
+      ),
+      Paint()..color = _withOpacity(skin, opacity),
+    );
+    canvas.drawCircle(
+      Offset(0, -radius * 0.43),
+      radius * 0.19,
+      Paint()..color = _withOpacity(hair, opacity),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(0, -radius * 0.40),
+        width: radius * 0.31,
+        height: radius * 0.39,
+      ),
+      Paint()..color = _withOpacity(skin, opacity),
+    );
+    final fringe = Path()
+      ..moveTo(-radius * 0.16, -radius * 0.41)
+      ..quadraticBezierTo(
+        -radius * 0.13,
+        -radius * 0.65,
+        radius * 0.12,
+        -radius * 0.61,
+      )
+      ..quadraticBezierTo(
+        radius * 0.20,
+        -radius * 0.53,
+        radius * 0.16,
+        -radius * 0.40,
+      )
+      ..lineTo(radius * 0.10, -radius * 0.49)
+      ..lineTo(-radius * 0.02, -radius * 0.45)
+      ..close();
+    canvas.drawPath(fringe, Paint()..color = _withOpacity(hair, opacity));
+
+    final gaze = facesRight ? 1.0 : -1.0;
+    final eyes = Paint()..color = _withOpacity(_ink, opacity);
+    canvas.drawCircle(
+      Offset(-radius * 0.07 + gaze * radius * 0.02, -radius * 0.41),
+      radius * 0.018,
+      eyes,
+    );
+    canvas.drawCircle(
+      Offset(radius * 0.07 + gaze * radius * 0.02, -radius * 0.41),
+      radius * 0.018,
+      eyes,
+    );
+    final smile = Path()
+      ..moveTo(-radius * 0.035, -radius * 0.34)
+      ..quadraticBezierTo(0, -radius * 0.31, radius * 0.035, -radius * 0.34);
+    canvas.drawPath(
+      smile,
+      Paint()
+        ..color = _withOpacity(_ink, opacity * 0.8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = radius * 0.014
+        ..strokeCap = StrokeCap.round,
+    );
+
+    final collar = Path()
+      ..moveTo(-radius * 0.08, -radius * 0.20)
+      ..lineTo(0, -radius * 0.08)
+      ..lineTo(radius * 0.08, -radius * 0.20);
+    canvas.drawPath(
+      collar,
+      Paint()
+        ..color = _withOpacity(_white, opacity * 0.85)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = radius * 0.035
+        ..strokeCap = StrokeCap.round,
+    );
+
+    if (tapProgress > 0) {
+      canvas.drawCircle(
+        hand,
+        radius * (0.08 + tapProgress * 0.05),
+        Paint()
+          ..color = _withOpacity(
+            _deviceMagenta,
+            opacity * (1 - tapProgress) * 0.3,
+          )
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = radius * 0.02,
+      );
+    }
+    canvas.restore();
   }
 
   void _paintServiceIcons(
     Canvas canvas,
     Size size,
-    Offset center,
-    double radius,
+    Offset heroCenter,
+    double progress,
     double launchProgress,
-    double orbitProgress,
-    double spiralProgress,
-    double visibility,
+    double exitProgress,
   ) {
-    if (visibility <= 0) return;
+    if (launchProgress <= 0 || exitProgress >= 1) return;
 
-    final orbitRadius = math.min(
-      radius * 1.65,
-      math.min(size.width * 0.31, size.height * 0.2),
-    );
-    final travelRadius = math.min(
-      orbitRadius * launchProgress,
-      orbitRadius * (1 - spiralProgress),
-    );
-    final opacity = visibility.clamp(0.0, 1.0).toDouble();
-    final scale = 0.72 + 0.28 * (1 - spiralProgress);
-    const labels = ['Leave', 'Holiday', 'Week Off', 'Salary'];
+    const sidePadding = 24.0;
+    final columns = size.width < 640 ? 2 : 4;
+    final gap = columns == 2 ? 12.0 : 8.0;
+    final cardHeight = columns == 2 ? 60.0 : 68.0;
+    const rowGap = 10.0;
+    final availableWidth = size.width - sidePadding * 2 - gap * (columns - 1);
+    final cardWidth = math
+        .min(columns == 2 ? 180.0 : 112.0, availableWidth / columns)
+        .toDouble();
+    final rowCount = (4 + columns - 1) ~/ columns;
+    final totalWidth = cardWidth * columns + gap * (columns - 1);
+    final firstCenterX = (size.width - totalWidth) / 2 + cardWidth / 2;
+    final bottomRowY = math.max(size.height * 0.74, size.height - 108);
+    const labels = ['Attendance', 'Leave', 'Payroll', 'HRMS'];
+    const captions = [
+      'Timesheets',
+      'Leave balance',
+      'Payslips',
+      'People & teams',
+    ];
     const colors = [_deviceCyan, _deviceMagenta, _deviceCyan, _deviceMagenta];
+    final dropDistance = math.min(size.height * 0.08, 44.0);
+    final exitFade = math.pow(1 - exitProgress, 2).toDouble();
 
     for (var index = 0; index < labels.length; index++) {
-      final angle =
-          -math.pi / 2 +
-          index * math.pi / 2 +
-          orbitProgress * math.pi * 2 +
-          spiralProgress * math.pi * 3;
-      final iconCenter =
-          center +
-          Offset(
-            math.cos(angle) * travelRadius,
-            math.sin(angle) * travelRadius,
-          );
+      final delay = index * 0.15;
+      final cardProgress = Curves.easeOutCubic.transform(
+        ((launchProgress - delay) / (1 - delay)).clamp(0.0, 1.0),
+      );
+      final opacity = launchProgress * exitFade * cardProgress;
+      final scale = (0.96 + 0.04 * cardProgress) * (1 - exitProgress * 0.14);
+      final row = index ~/ columns;
+      final column = index % columns;
+      final targetX = firstCenterX + column * (cardWidth + gap);
+      final targetY = bottomRowY - (rowCount - row - 1) * (cardHeight + rowGap);
+      final rowPosition = Offset(
+        targetX,
+        targetY +
+            (1 - cardProgress) * dropDistance +
+            math.sin(progress * math.pi * 2 + index * 0.8) *
+                1.2 *
+                launchProgress *
+                exitFade -
+            exitProgress * 10,
+      );
+      final cardCenter =
+          rowPosition +
+          Offset((heroCenter.dx - targetX) * exitProgress * 0.08, 0);
+      final direction = index.isEven ? 1.0 : -1.0;
+      final rotation = direction * (1 - cardProgress) * 0.04;
 
       canvas.save();
-      canvas.translate(iconCenter.dx, iconCenter.dy);
+      canvas.translate(cardCenter.dx, cardCenter.dy);
+      canvas.rotate(rotation);
       canvas.scale(scale);
       final card = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset.zero, width: 68, height: 54),
-        const Radius.circular(9),
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: cardWidth,
+          height: cardHeight,
+        ),
+        const Radius.circular(18),
       );
       canvas.drawRRect(
-        card,
-        Paint()..color = _withOpacity(const Color(0xFF0A0E1A), opacity * 0.92),
+        card.shift(const Offset(0, 4)),
+        Paint()
+          ..color = _withOpacity(_ink, opacity * 0.05)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 10),
       );
       canvas.drawRRect(
         card,
         Paint()
-          ..color = _withOpacity(colors[index], opacity * 0.55)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 4
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
+          ..shader = LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              _withOpacity(_white, opacity * 0.92),
+              _withOpacity(colors[index], opacity * 0.055),
+            ],
+          ).createShader(card.outerRect),
       );
       canvas.drawRRect(
         card,
         Paint()
-          ..color = _withOpacity(colors[index], opacity * 0.9)
+          ..color = _withOpacity(colors[index], opacity * 0.24)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1,
+          ..strokeWidth = 0.75,
+      );
+      final iconTileCenter = Offset(-cardWidth / 2 + 28, 0);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: iconTileCenter, width: 36, height: 36),
+          const Radius.circular(11),
+        ),
+        Paint()
+          ..shader =
+              LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  _withOpacity(colors[index], opacity * 0.17),
+                  _withOpacity(colors[index], opacity * 0.07),
+                ],
+              ).createShader(
+                Rect.fromCenter(center: iconTileCenter, width: 36, height: 36),
+              ),
       );
 
-      _drawNeonFigure(
-        canvas,
-        _serviceIconPaths[index],
-        const Offset(-12, -21),
-        primary: colors[index],
-        secondary: index.isEven ? _deviceMagenta : _deviceCyan,
-        opacity: opacity,
-      );
-      if (index == 2) {
-        canvas.drawCircle(
-          const Offset(5, -6),
-          2.1,
-          Paint()..color = _withOpacity(_deviceMagenta, opacity),
+      final iconScale =
+          0.90 + 0.10 * Curves.easeOutCubic.transform(cardProgress);
+      canvas.save();
+      canvas.translate(iconTileCenter.dx, iconTileCenter.dy);
+      canvas.scale(iconScale);
+      _paintModuleIcon(canvas, index, colors[index], cardProgress, opacity);
+      canvas.restore();
+
+      final textLeft = iconTileCenter.dx + 23;
+      final textWidth = cardWidth / 2 - textLeft - 9;
+      final label = TextPainter(
+        text: TextSpan(
+          text: labels[index],
+          style: TextStyle(
+            color: _withOpacity(_ink, opacity),
+            fontSize: math.min(12.0, cardWidth * 0.08),
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.1,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+        ellipsis: '…',
+      )..layout(maxWidth: textWidth);
+      label.paint(canvas, Offset(textLeft, -10));
+
+      final caption = TextPainter(
+        text: TextSpan(
+          text: captions[index],
+          style: TextStyle(
+            color: _withOpacity(_mutedInk, opacity * 0.88),
+            fontSize: 8,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+        ellipsis: '…',
+      )..layout(maxWidth: textWidth);
+      caption.paint(canvas, Offset(textLeft, 6));
+      canvas.restore();
+    }
+  }
+
+  void _paintModuleIcon(
+    Canvas canvas,
+    int index,
+    Color color,
+    double progress,
+    double opacity,
+  ) {
+    canvas.save();
+    final stroke = Paint()
+      ..color = _withOpacity(color, opacity)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    switch (index) {
+      case 0:
+        canvas.drawCircle(Offset.zero, 9, stroke);
+        for (var tick = 0; tick < 4; tick++) {
+          final angle = tick * math.pi / 2 - math.pi / 2;
+          canvas.drawLine(
+            Offset(math.cos(angle) * 6.5, math.sin(angle) * 6.5),
+            Offset(math.cos(angle) * 8, math.sin(angle) * 8),
+            stroke,
+          );
+        }
+        final minuteAngle = progress * math.pi * 1.25 - math.pi / 2;
+        final hourAngle = progress * math.pi * 0.35 - math.pi / 2;
+        canvas.drawLine(
+          Offset.zero,
+          Offset(math.cos(minuteAngle) * 5.5, math.sin(minuteAngle) * 5.5),
+          stroke,
         );
-      } else if (index == 3) {
-        final amount = TextPainter(
+        canvas.drawLine(
+          Offset.zero,
+          Offset(math.cos(hourAngle) * 3.5, math.sin(hourAngle) * 3.5),
+          stroke,
+        );
+        canvas.drawCircle(
+          Offset.zero,
+          1.3,
+          Paint()..color = _withOpacity(color, opacity),
+        );
+      case 1:
+        final calendar = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset.zero, width: 22, height: 20),
+          const Radius.circular(3.5),
+        );
+        canvas.drawRRect(calendar, stroke);
+        canvas.drawLine(const Offset(-9, -3), const Offset(9, -3), stroke);
+        canvas.drawLine(const Offset(-5, -11), const Offset(-5, -7), stroke);
+        canvas.drawLine(const Offset(5, -11), const Offset(5, -7), stroke);
+        const checkStart = Offset(-5, 2);
+        const checkMiddle = Offset(-1, 6);
+        const checkEnd = Offset(6, -1);
+        final checkProgress = progress.clamp(0.0, 1.0);
+        if (checkProgress <= 0.5) {
+          canvas.drawLine(
+            checkStart,
+            Offset.lerp(checkStart, checkMiddle, checkProgress * 2)!,
+            stroke,
+          );
+        } else {
+          canvas.drawLine(checkStart, checkMiddle, stroke);
+          canvas.drawLine(
+            checkMiddle,
+            Offset.lerp(checkMiddle, checkEnd, (checkProgress - 0.5) * 2)!,
+            stroke,
+          );
+        }
+      case 2:
+        final wallet = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset.zero, width: 22, height: 16),
+          const Radius.circular(3),
+        );
+        canvas.drawRRect(wallet, stroke);
+        canvas.drawLine(const Offset(-8, -3), const Offset(8, -3), stroke);
+        final coinCenter = Offset(5, 2 - (1 - progress) * 3);
+        canvas.drawCircle(
+          coinCenter,
+          2.8,
+          Paint()..color = _withOpacity(color, opacity),
+        );
+        final currency = TextPainter(
           text: TextSpan(
             text: '₹',
             style: TextStyle(
-              color: _withOpacity(_white, opacity),
-              fontSize: 10,
+              color: _withOpacity(_white, opacity * progress),
+              fontSize: 6.5,
               fontWeight: FontWeight.w700,
             ),
           ),
           textDirection: TextDirection.ltr,
         )..layout();
-        amount.paint(canvas, Offset(-amount.width / 2, -15));
-      }
-
-      final label = TextPainter(
-        text: TextSpan(
-          text: labels[index],
-          style: TextStyle(
-            color: _withOpacity(_white, opacity),
-            fontSize: 8,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 0.2,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout(maxWidth: 62);
-      label.paint(canvas, Offset(-label.width / 2, 11));
-      canvas.restore();
-    }
-  }
-
-  Path _serviceIconPath(int index) {
-    switch (index) {
-      case 0:
-        return Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              const Rect.fromLTWH(3, 3, 18, 18),
-              const Radius.circular(2.5),
-            ),
-          )
-          ..moveTo(3, 8)
-          ..lineTo(21, 8)
-          ..moveTo(7, 2)
-          ..lineTo(7, 6)
-          ..moveTo(17, 2)
-          ..lineTo(17, 6)
-          ..moveTo(7, 14)
-          ..lineTo(10, 17)
-          ..lineTo(17, 11);
-      case 1:
-        return Path()
-          ..moveTo(2, 13)
-          ..quadraticBezierTo(12, -1, 22, 13)
-          ..lineTo(2, 13)
-          ..moveTo(7, 8)
-          ..lineTo(9, 13)
-          ..moveTo(12, 5)
-          ..lineTo(12, 13)
-          ..moveTo(17, 8)
-          ..lineTo(15, 13)
-          ..moveTo(12, 13)
-          ..lineTo(12, 21)
-          ..quadraticBezierTo(12, 24, 16, 22);
-      case 2:
-        return Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              const Rect.fromLTWH(3, 3, 18, 18),
-              const Radius.circular(2.5),
-            ),
-          )
-          ..moveTo(3, 8)
-          ..lineTo(21, 8)
-          ..moveTo(7, 2)
-          ..lineTo(7, 6)
-          ..moveTo(17, 2)
-          ..lineTo(17, 6)
-          ..addRect(const Rect.fromLTWH(15, 11, 4, 4))
-          ..moveTo(6, 12)
-          ..lineTo(10, 12)
-          ..moveTo(6, 16)
-          ..lineTo(10, 16);
+        currency.paint(
+          canvas,
+          coinCenter - Offset(currency.width / 2, currency.height / 2),
+        );
       case 3:
-        return Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              const Rect.fromLTWH(3, 2, 18, 20),
-              const Radius.circular(2),
-            ),
-          )
-          ..moveTo(7, 6)
-          ..lineTo(17, 6)
-          ..moveTo(7, 18)
-          ..lineTo(17, 18);
-      default:
-        return Path();
+        for (var member = 0; member < 3; member++) {
+          final reveal = Curves.easeOutCubic.transform(
+            ((progress - member * 0.18) / (1 - member * 0.18)).clamp(0.0, 1.0),
+          );
+          final x = member == 0
+              ? -6.5
+              : member == 2
+              ? 6.5
+              : 0.0;
+          final y = member == 1 ? -5.5 : -3.5;
+          canvas.save();
+          canvas.translate(x, y + (1 - reveal) * 3);
+          canvas.scale(0.86 + reveal * 0.14);
+          canvas.drawCircle(
+            Offset.zero,
+            member == 1 ? 3.2 : 2.7,
+            Paint()..color = _withOpacity(color, opacity * reveal),
+          );
+          final shoulders = Path()
+            ..moveTo(-4.5, 9)
+            ..quadraticBezierTo(-4.5, 2.5, 0, 2.5)
+            ..quadraticBezierTo(4.5, 2.5, 4.5, 9);
+          canvas.drawPath(
+            shoulders,
+            Paint()
+              ..color = _withOpacity(color, opacity * reveal)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.8
+              ..strokeCap = StrokeCap.round,
+          );
+          canvas.restore();
+        }
     }
+    canvas.restore();
   }
 
-  void _paintMergedLogo(
-    Canvas canvas,
-    Offset center,
-    double radius,
-    double progress, {
-    double scale = 1,
-  }) {
+  void _paintMergedLogo(Canvas canvas, Size size, double progress) {
     if (progress <= 0) return;
 
+    final energy = math.sin(progress * math.pi);
+    final easedProgress = Curves.easeOutCubic.transform(progress);
+    final screenBounds = Offset.zero & size;
+    final diagonal = math.sqrt(
+      size.width * size.width + size.height * size.height,
+    );
+    final center = Offset(size.width / 2, size.height * 0.36);
+
+    canvas.drawRect(
+      screenBounds,
+      Paint()..color = _withOpacity(_white, progress),
+    );
+    canvas.drawRect(
+      screenBounds,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            _withOpacity(_teal, energy * 0.14),
+            _withOpacity(_white, energy * 0.08),
+            _withOpacity(_magenta, energy * 0.16),
+          ],
+        ).createShader(screenBounds),
+    );
+
     canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.scale(scale);
-    canvas.translate(-center.dx, -center.dy);
-
-    final flash = math.sin(math.pi * progress);
-    canvas.drawCircle(
-      center,
-      radius * 1.1,
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.rotate(-0.34);
+    final beamWidth = diagonal * 0.18;
+    final beamX = -diagonal * 0.72 + easedProgress * diagonal * 1.44;
+    final beamRect = Rect.fromLTWH(beamX, -diagonal, beamWidth, diagonal * 2);
+    canvas.drawRect(
+      beamRect,
       Paint()
-        ..color = _withOpacity(Colors.white, flash * 0.42 * progress)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 22),
-    );
-    canvas.drawCircle(
-      center,
-      radius * 0.76,
-      Paint()
-        ..color = _withOpacity(_deviceCyan, 0.2 * progress)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),
-    );
-    canvas.drawCircle(
-      center,
-      radius * 0.67,
-      Paint()..color = _withOpacity(const Color(0xFF0A101B), progress),
-    );
-
-    for (final stroke in [
-      (color: _deviceMagenta, offset: const Offset(1.5, 0.8)),
-      (color: _deviceCyan, offset: const Offset(-1.5, -0.8)),
-    ]) {
-      canvas.drawCircle(
-        center + stroke.offset,
-        radius * 0.66,
-        Paint()
-          ..color = _withOpacity(stroke.color, progress)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.6,
-      );
-    }
-    canvas.drawCircle(
-      center,
-      radius * 0.66,
-      Paint()
-        ..color = _withOpacity(_white, progress)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
-    );
-
-    final tickPaint = Paint()
-      ..color = _withOpacity(_white, progress * 0.7)
-      ..strokeWidth = 1.6
-      ..strokeCap = StrokeCap.round;
-    for (var index = 0; index < 12; index++) {
-      final angle = index * math.pi / 6;
-      final inner = radius * 0.55;
-      final outer = radius * (index % 3 == 0 ? 0.62 : 0.59);
-      canvas.drawLine(
-        center + Offset(math.cos(angle) * inner, math.sin(angle) * inner),
-        center + Offset(math.cos(angle) * outer, math.sin(angle) * outer),
-        tickPaint,
-      );
-    }
-
-    canvas.drawPath(
-      _clockHandsPath,
-      Paint()
-        ..color = _withOpacity(_white, progress)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawCircle(
-      center,
-      radius * 0.045,
-      Paint()..color = _withOpacity(_deviceCyan, progress),
+        ..shader = LinearGradient(
+          colors: [
+            _withOpacity(_white, 0),
+            _withOpacity(_teal, energy * 0.18),
+            _withOpacity(_magenta, energy * 0.5),
+            _withOpacity(_teal, energy * 0.18),
+            _withOpacity(_white, 0),
+          ],
+          stops: const [0, 0.25, 0.5, 0.75, 1],
+        ).createShader(beamRect),
     );
     canvas.restore();
+
+    final markWidth = _brandMarkWidth(size);
+    final barHeight = math.max(8.0, markWidth * 0.14);
+    final barGap = barHeight * 0.52;
+    final markHeight = barHeight * 3 + barGap * 2;
+    final markLeft = center.dx - markWidth / 2;
+    final markTop = center.dy - markHeight / 2;
+    final barLengths = [1.0, 0.64, 0.86];
+
+    for (var index = 0; index < barLengths.length; index++) {
+      final barProgress = Curves.easeOutCubic.transform(
+        ((progress - index * 0.12) / 0.58).clamp(0.0, 1.0),
+      );
+      final fullWidth = markWidth * barLengths[index];
+      final bounds = Rect.fromLTWH(
+        markLeft,
+        markTop + index * (barHeight + barGap),
+        fullWidth * barProgress,
+        barHeight,
+      );
+      if (bounds.width <= 0) continue;
+      final bar = RRect.fromRectAndRadius(
+        bounds,
+        Radius.circular(barHeight / 2),
+      );
+      canvas.drawRRect(
+        bar.shift(Offset(0, barHeight * 0.12)),
+        Paint()
+          ..color = _withOpacity(_deviceMagenta, barProgress * 0.18)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, barHeight * 0.65),
+      );
+      canvas.drawRRect(
+        bar,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [_magenta, _teal],
+          ).createShader(bounds),
+      );
+    }
   }
 
   void _paintFinalTitle(
     Canvas canvas,
     Size size,
-    Offset center,
-    double radius,
     double titleProgress,
     double underlineProgress,
-    double visibility,
   ) {
-    final textOpacity = titleProgress * visibility;
+    final center = Offset(size.width / 2, size.height * 0.36);
+    final markWidth = _brandMarkWidth(size);
+    final markHeight = math.max(8.0, markWidth * 0.14) * 4.04;
+    final fontSize = (size.width * 0.115).clamp(30.0, 88.0).toDouble();
+    final titleStyle = TextStyle(
+      fontSize: fontSize,
+      letterSpacing: -fontSize * 0.04,
+    );
     final title = TextPainter(
       text: TextSpan(
-        text: 'EasyTime Online',
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 27,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.8,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: size.width - 32);
-    final titleOffset = Offset(
-      (size.width - title.width) / 2,
-      center.dy + radius + 27 + (1 - titleProgress) * 15,
-    );
-
-    for (final stroke in [
-      (color: _deviceMagenta, offset: const Offset(1.4, 0.7), alpha: 0.76),
-      (color: _deviceCyan, offset: const Offset(-1.4, -0.7), alpha: 0.9),
-    ]) {
-      final chromaticTitle = TextPainter(
-        text: TextSpan(
-          text: 'EasyTime Online',
-          style: TextStyle(
-            color: _withOpacity(stroke.color, textOpacity * stroke.alpha),
-            fontSize: 27,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.8,
+        children: [
+          TextSpan(
+            text: 'EasyTime',
+            style: titleStyle.copyWith(
+              color: _withOpacity(_ink, titleProgress),
+              fontWeight: FontWeight.w600,
+            ),
           ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout(maxWidth: size.width - 32);
-      chromaticTitle.paint(canvas, titleOffset + stroke.offset);
-    }
-    final whiteTitle = TextPainter(
+          TextSpan(
+            text: ' Online',
+            style: titleStyle.copyWith(
+              color: _withOpacity(_deviceMagenta, titleProgress),
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: math.max(1.0, size.width - 32));
+    final fitWidth = math.max(1.0, size.width - 32).toDouble();
+    final titleScale = math.min(1.0, fitWidth / title.width);
+    final titleTop = center.dy + markHeight / 2 + 28;
+    canvas.save();
+    canvas.translate(
+      (size.width - title.width * titleScale) / 2,
+      titleTop + (1 - titleProgress) * 18,
+    );
+    canvas.scale(titleScale * (0.97 + titleProgress * 0.03));
+    title.paint(canvas, Offset.zero);
+    canvas.restore();
+
+    final caption = TextPainter(
       text: TextSpan(
-        text: 'EasyTime Online',
+        text: 'ATTENDANCE  •  LEAVE  •  PAYROLL  •  HRMS',
         style: TextStyle(
-          color: _withOpacity(Colors.white, textOpacity),
-          fontSize: 27,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.8,
+          color: _withOpacity(_mutedInk, titleProgress * 0.9),
+          fontSize: math.min(11.0, size.width * 0.032),
+          fontWeight: FontWeight.w500,
+          letterSpacing: 1.3,
         ),
       ),
       textDirection: TextDirection.ltr,
+      maxLines: 1,
+      ellipsis: '…',
     )..layout(maxWidth: size.width - 32);
-    whiteTitle.paint(canvas, titleOffset);
+    final captionTop = titleTop + title.height * titleScale + 12;
+    caption.paint(canvas, Offset((size.width - caption.width) / 2, captionTop));
 
-    final lineProgress = underlineProgress * visibility;
-    if (lineProgress > 0) {
-      const lineWidth = 58.0;
-      final lineY = titleOffset.dy + title.height + 8;
-      final lineStart = Offset((size.width - lineWidth) / 2, lineY);
-      final lineEnd = Offset(lineStart.dx + lineWidth * lineProgress, lineY);
-      final linePaint = Paint()
-        ..shader = LinearGradient(
-          colors: [
-            _withOpacity(_deviceCyan, lineProgress),
-            _withOpacity(_deviceMagenta, lineProgress),
-          ],
-        ).createShader(Rect.fromLTWH(lineStart.dx, lineY - 1, lineWidth, 2))
-        ..strokeWidth = 2.5
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(
-        lineStart,
-        lineEnd,
-        Paint()
-          ..color = _withOpacity(_deviceCyan, lineProgress * 0.65)
-          ..strokeWidth = 5
-          ..strokeCap = StrokeCap.round
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-      );
-      canvas.drawLine(lineStart, lineEnd, linePaint);
-    }
+    if (underlineProgress <= 0) return;
+
+    final lineWidth = math.min(size.width * 0.24, 112.0);
+    final lineY = captionTop + caption.height + 17;
+    final lineStart = Offset((size.width - lineWidth) / 2, lineY);
+    final lineEnd = Offset(lineStart.dx + lineWidth * underlineProgress, lineY);
+    final linePaint = Paint()
+      ..shader = LinearGradient(
+        colors: [
+          _withOpacity(_teal, underlineProgress),
+          _withOpacity(_magenta, underlineProgress),
+        ],
+      ).createShader(Rect.fromLTWH(lineStart.dx, lineY - 1, lineWidth, 2))
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(lineStart, lineEnd, linePaint);
   }
 
-  void _paintNextScreen(Canvas canvas, Size size, double progress) {
-    if (progress <= 0) return;
-
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = _withOpacity(_background, progress),
-    );
-    final title = TextPainter(
-      text: TextSpan(
-        text: 'EASYTIME ONLINE',
-        style: TextStyle(
-          color: _withOpacity(_white, progress),
-          fontSize: 11,
-          fontWeight: FontWeight.w400,
-          letterSpacing: 4.2,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: size.width - 32);
-    title.paint(
-      canvas,
-      Offset((size.width - title.width) / 2, (size.height - title.height) / 2),
-    );
-  }
+  double _brandMarkWidth(Size size) => math
+      .min(size.width * 0.28, size.height * 0.17)
+      .clamp(64.0, 210.0)
+      .toDouble();
 
   void _paintImpact(
     Canvas canvas,
-    Size size,
     Offset center,
     double radius,
-    double flashProgress,
     double impactProgress,
   ) {
-    if (flashProgress > 0 && flashProgress < 1) {
-      final flash = math.sin(math.pi * flashProgress) * 0.88;
-      canvas.drawRect(
-        Offset.zero & size,
-        Paint()..color = _withOpacity(Colors.white, flash),
-      );
-    }
     if (impactProgress <= 0) return;
 
-    final sensor = Offset(center.dx, center.dy + radius * 0.52);
-    for (var wave = 0; wave < 2; wave++) {
-      final delay = wave * 0.22;
-      if (impactProgress <= delay) continue;
-      final phase = ((impactProgress - delay) / (1 - delay)).clamp(0.0, 1.0);
-      final waveOpacity = (1 - phase) * 0.8;
-      final waveRadius = radius * (0.28 + phase * 1.45);
-      for (final stroke in [
-        (color: _deviceMagenta, offset: const Offset(1.5, 0.7)),
-        (color: _deviceCyan, offset: const Offset(-1.5, -0.7)),
-      ]) {
-        canvas.drawCircle(
-          sensor + stroke.offset,
-          waveRadius,
-          Paint()
-            ..color = _withOpacity(stroke.color, waveOpacity * 0.65)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 4
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-        );
-        canvas.drawCircle(
-          sensor + stroke.offset,
-          waveRadius,
-          Paint()
-            ..color = _withOpacity(stroke.color, waveOpacity)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.4,
-        );
-      }
-    }
-
-    final particleFade = 1 - impactProgress;
-    for (var index = 0; index < 16; index++) {
-      final angle = index * math.pi * 2 / 16;
-      final distance = radius * (0.42 + (index % 4) * 0.16) * impactProgress;
-      final point =
-          sensor +
-          Offset(math.cos(angle) * distance, math.sin(angle) * distance);
-      final color = index.isEven ? _deviceCyan : _deviceMagenta;
-      canvas.drawCircle(
-        point,
-        4,
-        Paint()
-          ..color = _withOpacity(color, particleFade * 0.8)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-      );
-      canvas.drawCircle(
-        point,
-        index % 3 == 0 ? 2.5 : 1.7,
-        Paint()..color = _withOpacity(Colors.white, particleFade),
-      );
-    }
+    final sensor = Offset(center.dx - radius * 0.41, center.dy - radius * 0.23);
+    final phase = impactProgress.clamp(0.0, 1.0);
+    canvas.drawCircle(
+      sensor,
+      radius * (0.35 + phase * 0.9),
+      Paint()
+        ..color = _withOpacity(_deviceMagenta, (1 - phase) * 0.26)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
   }
 
   void _paintSuccessTick(
@@ -1463,21 +1659,11 @@ class _SplashPainter extends CustomPainter {
     if (progress <= 0) return;
 
     final paint = Paint()
-      ..color = _withOpacity(const Color(0xFF08121D), progress)
+      ..color = _withOpacity(_ink, progress)
       ..style = PaintingStyle.stroke
       ..strokeWidth = radius * 0.075
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(
-      _successTickPath,
-      Paint()
-        ..color = _withOpacity(_deviceMagenta, progress * 0.75)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = radius * 0.14
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
-    );
     canvas.drawPath(_successTickPath, paint);
   }
 
@@ -1495,7 +1681,7 @@ class _SplashPainter extends CustomPainter {
           TextSpan(
             text: 'EasyTime',
             style: TextStyle(
-              color: _withOpacity(_white, wordmarkProgress),
+              color: _withOpacity(_ink, wordmarkProgress),
               fontSize: 31,
               fontWeight: FontWeight.w600,
               letterSpacing: -1.3,
@@ -1504,7 +1690,7 @@ class _SplashPainter extends CustomPainter {
           TextSpan(
             text: ' Online',
             style: TextStyle(
-              color: _withOpacity(_teal, wordmarkProgress),
+              color: _withOpacity(_deviceMagenta, wordmarkProgress),
               fontSize: 31,
               fontWeight: FontWeight.w400,
               letterSpacing: -1.3,
@@ -1513,27 +1699,30 @@ class _SplashPainter extends CustomPainter {
         ],
       ),
       textDirection: TextDirection.ltr,
-    )..layout(maxWidth: size.width - 32);
-    title.paint(
-      canvas,
-      Offset(
-        (size.width - title.width) / 2,
-        center.dy + radius + 30 + (1 - wordmarkProgress) * 12,
-      ),
-    );
+    )..layout();
+    final fitWidth = math.max(1.0, size.width - 32).toDouble();
+    final titleScale = math.min(1.0, fitWidth / title.width);
+    final titleTop = center.dy + radius + 30 + (1 - wordmarkProgress) * 12;
+    canvas.save();
+    canvas.translate((size.width - title.width * titleScale) / 2, titleTop);
+    canvas.scale(titleScale);
+    title.paint(canvas, Offset.zero);
+    canvas.restore();
 
     final services = TextPainter(
       text: TextSpan(
-        text: 'ATTENDANCE  •  LEAVE  •  PAYROLL',
+        text: 'ATTENDANCE  •  LEAVE  •  PAYROLL  •  HRMS',
         style: TextStyle(
-          color: _withOpacity(const Color(0xFFB6B8C8), servicesProgress * 0.8),
-          fontSize: 10,
+          color: _withOpacity(_mutedInk, servicesProgress * 0.9),
+          fontSize: 9,
           fontWeight: FontWeight.w500,
-          letterSpacing: 2.1,
+          letterSpacing: 0.6,
         ),
       ),
       textDirection: TextDirection.ltr,
       textAlign: TextAlign.center,
+      maxLines: 1,
+      ellipsis: '…',
     )..layout(maxWidth: size.width - 36);
     services.paint(
       canvas,
@@ -1550,7 +1739,7 @@ class _SplashPainter extends CustomPainter {
     final barY = size.height - 61;
     final barWidth = size.width - sidePadding * 2;
 
-    final trackPaint = Paint()..color = _withOpacity(_white, 0.11);
+    final trackPaint = Paint()..color = _withOpacity(_mutedInk, 0.16);
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(sidePadding, barY, barWidth, barHeight),
@@ -1575,9 +1764,9 @@ class _SplashPainter extends CustomPainter {
 
     final caption = TextPainter(
       text: TextSpan(
-        text: 'YOUR WORKDAY, IN SYNC',
+        text: 'PEOPLE  •  TIME  •  PAY',
         style: TextStyle(
-          color: _withOpacity(const Color(0xFF858698), 0.72),
+          color: _withOpacity(_mutedInk, 0.78),
           fontSize: 9,
           fontWeight: FontWeight.w500,
           letterSpacing: 2.2,
